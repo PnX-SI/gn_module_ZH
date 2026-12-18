@@ -181,7 +181,7 @@ class TZH(ZhModel):
     __tablename__ = "t_zh"
     __table_args__ = {"schema": "pr_zh"}
     id_zh = DB.Column(DB.Integer, primary_key=True, autoincrement=True)
-    zh_uuid = DB.Column(UUID(as_uuid=True), default=select([func.uuid_generate_v4()]))
+    zh_uuid = DB.Column(UUID(as_uuid=True), default=select(func.uuid_generate_v4()))
     code = DB.Column(DB.Unicode, nullable=False)
     main_name = DB.Column(DB.Unicode, nullable=False)
     fullname = column_property(main_name + " " + code)
