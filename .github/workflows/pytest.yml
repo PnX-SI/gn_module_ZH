@@ -12,7 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         geonature_ref: [
-          "2.17.0",
           "master",
           "develop"
         ] # Mettre version compatible
@@ -23,3 +22,10 @@ jobs:
 
     secrets:
       codecov_token: ${{ secrets.CODECOV_TOKEN }}
+
+  # last pip-based workflow: the uv one needs workspace sources missing in 2.17, the 2.17.6 one runs Python 3.9
+  # 2.17.5 because 2.17.6 pins brotli 1.2.0 in requirements-dev.txt against brotli>=1.2.1 in requirements-common.in
+  build-2-17:
+    uses: pnx-si/geonature/.github/workflows/gn-module-pytest.yml@3f500cfd5aba0cd3c2ef9575314dd7b54e6444f8
+    with:
+      geonature_ref: "2.17.5"
