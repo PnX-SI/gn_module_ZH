@@ -1,5 +1,3 @@
-BEGIN;
-
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET client_encoding = 'UTF8';
@@ -544,8 +542,3 @@ INSERT INTO ref_nomenclatures.t_nomenclatures(id_type,cd_nomenclature,mnemonique
     ((select ref_nomenclatures.get_id_nomenclature_type('TYPE_MEDIA')),'csv','Tableur','Tableur','Tableur','ZONES_HUMIDES','non validé')
 ON CONFLICT (id_type, cd_nomenclature) DO NOTHING;
 ;
-
-
-
-    
-COMMIT;

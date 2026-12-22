@@ -1,5 +1,3 @@
-BEGIN;
-
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET client_encoding = 'UTF8';
@@ -39,6 +37,3 @@ INSERT INTO ref_geo.insee_regions(insee_reg,region_name) VALUES
 ('94','Corse')
 ON CONFLICT (insee_reg) DO NOTHING
 ;
-
-
-COMMIT;
