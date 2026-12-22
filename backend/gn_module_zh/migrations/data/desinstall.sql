@@ -1,5 +1,3 @@
-BEGIN;
-
 -- delete zh data in geonature database
 
 DELETE FROM gn_commons.t_modules WHERE module_code='ZONES_HUMIDES';
@@ -21,5 +19,3 @@ DELETE FROM ref_nomenclatures.bib_nomenclatures_types WHERE source IN ('ZONES_HU
 -- update ref_nomenclatures table sequences :
 -- SELECT SETVAL('ref_nomenclatures."bib_nomenclatures_types_id_type_seq"', (SELECT MAX(id_type) FROM ref_nomenclatures.bib_nomenclatures_types));
 -- SELECT SETVAL('ref_nomenclatures."t_nomenclatures_id_nomenclature_seq"', (SELECT MAX(id_nomenclature) FROM ref_nomenclatures.t_nomenclatures));
-
-COMMIT;
